@@ -28,6 +28,10 @@ Open http://127.0.0.1:8080 and select **dealpilot**.
 2. Build type: **Docker**
 3. Dockerfile: `Dockerfile` (root)
 4. Port: `8080`
+5. Memory: **1 GiB** (recommended for MCP + Gemini)
+6. Startup timeout: **300s** (if MCP cold start is slow)
+
+Uses `uvicorn main:app --host 0.0.0.0` (required for Cloud Run — `adk web` alone binds to localhost).
 
 **Environment variables:**
 
@@ -38,6 +42,7 @@ Open http://127.0.0.1:8080 and select **dealpilot**.
 | `MDB_MCP_CONNECTION_STRING` | MongoDB Atlas URI |
 | `MONGODB_DATABASE` | `proposaldb` |
 | `GEMINI_MODEL` | `gemini-2.5-flash` |
+| `ALLOWED_ORIGINS` | `*` or your Vercel URL |
 
 ## Frontend connection
 
